@@ -1,21 +1,10 @@
 // @flow strict
 
-import { personalData } from "@/utils/data/personal-data";
-import BlogCard from "../components/homepage/blog/blog-card";
+import { projectsData } from "@/utils/data/projects-data";
+import ProjectCard from "../components/homepage/blog/blog-card";
 
-async function getBlogs() {
-  const res = await fetch(`https://dev.to/api/articles?username=${personalData.devUsername}`)
-
-  if (!res.ok) {
-    throw new Error('Failed to fetch data')
-  }
-
-  const data = await res.json();
-  return data;
-};
-
-async function page() {
-  const blogs = await getBlogs();
+function page() {
+  const projects = projectsData;
 
   return (
     <div className="py-8">
@@ -23,19 +12,25 @@ async function page() {
         <div className="flex  items-center">
           <span className="w-24 h-[2px] bg-[#1a1443]"></span>
           <span className="bg-[#1a1443] w-fit text-white p-2 px-5 text-2xl rounded-md">
-            All Blog
+            All Projects
           </span>
           <span className="w-24 h-[2px] bg-[#1a1443]"></span>
         </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 md:gap-5 lg:gap-8 xl:gap-10">
-        {
-          blogs.map((blog, i) => (
-            blog?.cover_image &&
-            <BlogCard blog={blog} key={i} priority={i < 3} />
-          ))
-        }
+        {projects.map((project, i) => (
+          <ProjectCard
+            key={i}
+            priority={i < 3}
+            blog={{
+              title: project.name,
+              description: project.description,
+              cover_image: project.image || '/png/placeholder.png',
+              url: project.url || '#',
+            }}
+          />
+        ))}
       </div>
     </div>
   );

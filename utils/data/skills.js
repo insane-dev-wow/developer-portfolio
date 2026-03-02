@@ -11,14 +11,19 @@ export const skillsData = [
   'PostgreSQL',
   'Git',
   'AWS',
+  'Azure',
   'Bootstrap',
   'Docker',
-  'Go',
+  'Kubernetes',
+  'Java',
   'Figma',
   'Firebase',
+  'Tailwind CSS',
+  'Redis',
+  'Kafka',
   'MaterialUI',
   'Nginx',
-  'Strapi'
+  'TensorFlow'
 ]
 
 // Choose your skills from below. Make sure it's in the same format and spelled correctly.

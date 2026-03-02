@@ -63,8 +63,15 @@ function Experience() {
                           <p className="text-base sm:text-xl mb-2 font-medium uppercase">
                             {experience.title}
                           </p>
-                          <p className="text-sm sm:text-base">
+                          <p className="text-sm font-bold sm:text-base">
                             {experience.company}
+                          </p>
+                          <p className="text-sm">
+                            {experience.achievements && experience.achievements.map((achievement, index) => (
+                              <span key={index} className="block">
+                                {achievement}
+                              </span>
+                            ))}
                           </p>
                         </div>
                       </div>

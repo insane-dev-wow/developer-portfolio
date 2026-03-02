@@ -1,9 +1,9 @@
 // @flow strict
 import Link from 'next/link';
 import { FaArrowRight } from 'react-icons/fa';
-import BlogCard from './blog-card';
+import ProjectCard from './blog-card';
 
-function Blog({ blogs }) {
+function Blog({ projects = [] }) {
 
   return (
     <div id='blogs' className="relative z-50 border-t my-12 lg:my-24 border-[#25213b]">
@@ -19,19 +19,25 @@ function Blog({ blogs }) {
         <div className="flex  items-center">
           <span className="w-24 h-[2px] bg-[#1a1443]"></span>
           <span className="bg-[#1a1443] w-fit text-white p-2 px-5 text-xl rounded-md">
-            Blogs
+            Projects
           </span>
           <span className="w-24 h-[2px] bg-[#1a1443]"></span>
         </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 md:gap-5 lg:gap-8 xl:gap-10">
-        {
-          blogs.slice(0, 6).map((blog, i) => (
-            blog?.cover_image &&
-            <BlogCard blog={blog} key={i} />
-          ))
-        }
+        {projects.slice(0, 6).map((project, i) => (
+          <ProjectCard key={i} blog={{
+            title: project.name,
+            description: project.description,
+            cover_image: project.image || '/png/placeholder.png',
+            published_at: project.role,
+            public_reactions_count: project.tools?.length || 0,
+            comments_count: 0,
+            reading_time_minutes: 4,
+            url: project.demo || '#',
+          }} />
+        ))}
       </div>
 
       <div className="flex justify-center  mt-5 lg:mt-12">
@@ -40,7 +46,7 @@ function Blog({ blogs }) {
           role="button"
           href="/blog"
         >
-          <span>View More</span>
+          <span>View All Projects</span>
           <FaArrowRight size={16} />
         </Link>
       </div>

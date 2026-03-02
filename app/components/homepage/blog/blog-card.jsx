@@ -1,63 +1,74 @@
 // @flow strict
-import { timeConverter } from '@/utils/time-converter';
 import Image from 'next/image';
 import Link from 'next/link';
-import { BsHeartFill } from 'react-icons/bs';
-import { FaCommentAlt } from 'react-icons/fa';
 
-function BlogCard({ blog, priority = false }) {
-
+function ProjectCard({ blog, priority = false }) {
   return (
-    <div className="border border-[#1d293a] hover:border-[#464c6a] transition-all duration-500 bg-[#1b203e] rounded-lg relative group"
-    >
-      <div className="h-44 lg:h-52 w-auto cursor-pointer overflow-hidden rounded-t-lg">
-        <Image
-          src={blog?.cover_image}
-          height={1080}
-          width={1920}
-          className='h-full w-full group-hover:scale-110 transition-all duration-300'
-          alt=""
-          priority={priority}
-          style={{ width: '100%', height: '100%' }}
-        />
+    <div className="from-[#0d1224] border-[#1b2c68a0] relative rounded-lg border bg-gradient-to-r to-[#0a0d37] w-full overflow-hidden">
+      <div className="flex flex-row">
+        <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-pink-500 to-violet-600"></div>
+        <div className="h-[1px] w-full bg-gradient-to-r from-violet-600 to-transparent"></div>
       </div>
-      <div className="p-2 sm:p-3 flex flex-col">
-        <div className="flex justify-between items-center text-[#16f2b3] text-sm">
-          <p>{timeConverter(blog.published_at)}</p>
-          <div className="flex items-center gap-3">
-            <p className="flex items-center gap-1">
-              <BsHeartFill />
-              <span>{blog.public_reactions_count}</span>
-            </p>
-            {blog.comments_count > 0 &&
-              <p className="flex items-center gap-1">
-                <FaCommentAlt />
-                <span>{blog.comments_count}</span>
-              </p>
-            }
-          </div>
+
+      <div className="px-4 lg:px-6 py-3 lg:py-4 relative">
+        <p className="ml-3 text-center text-[#16f2b3] text-base lg:text-xl">
+          {blog.title}
+        </p>
+      </div>
+
+      <div className="overflow-hidden border-t-[2px] border-indigo-900">
+        <div className="h-44 lg:h-52 w-full cursor-pointer overflow-hidden">
+          <Image
+            src={blog?.cover_image}
+            height={1080}
+            width={1920}
+            className="h-full w-full object-cover transition-all duration-300 group-hover:scale-110"
+            alt={blog.title}
+            priority={priority}
+            style={{ width: '100%', height: '100%' }}
+          />
         </div>
-        <Link target='_blank' href={blog.url}>
-          <p className='my-2 lg:my-3 cursor-pointer text-lg text-white sm:text-xl font-medium hover:text-violet-500'>
-            {blog.title}
+
+        <div className="px-4 lg:px-6 py-4 lg:py-5">
+          <div className="mb-3 flex items-center justify-between text-sm text-[#16f2b3]">
+            <span>{blog.published_at}</span>
+          </div>
+
+          <p className="mb-3 text-sm leading-6 text-[#d3d8e8] line-clamp-4">
+            {blog.description}
           </p>
-        </Link>
-        <p className='mb-2 text-sm text-[#16f2b3]'>
-          {`${blog.reading_time_minutes} Min Read`}
-        </p>
-        <p className='text-sm lg:text-base text-[#d3d8e8] pb-3 lg:pb-6 line-clamp-3'>
-          {blog.description}
-        </p>
-        {/* <div className="">
-          <Link target='_blank' href={blog.url}>
-            <button className='bg-violet-500 text-white px-3 py-1.5 rounded-full text-xs'>
-              Read More
-            </button>
-          </Link>
-        </div> */}
+
+          {blog.tools?.length > 0 && (
+            <div className="mb-3 flex flex-wrap gap-2">
+              {blog.tools.slice(0, 4).map((tool, index) => (
+                <span
+                  key={`${blog.title}-${tool}-${index}`}
+                  className="rounded-full border border-[#2f3f5f] bg-[#131936] px-2.5 py-1 text-[11px] uppercase tracking-wide text-[#16f2b3]"
+                >
+                  {tool}
+                </span>
+              ))}
+            </div>
+          )}
+
+          {blog.url ? (
+            <Link
+              target="_blank"
+              rel="noopener noreferrer"
+              href={blog.url}
+              className="inline-flex items-center text-sm font-medium text-violet-400 transition hover:text-violet-300"
+            >
+              View project
+            </Link>
+          ) : (
+            <span className="inline-flex items-center text-sm font-medium text-gray-500">
+              No URL available
+            </span>
+          )}
+        </div>
       </div>
     </div>
   );
-};
+}
 
 export default BlogCard;

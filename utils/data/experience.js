@@ -1,20 +1,29 @@
 export const experiences = [
   {
     id: 1,
-    title: 'Software Engineer I',
-    company: "Teton Private Ltd.",
-    duration: "(Jan 2022 - Present)"
+    title: 'Senior Software Engineer',
+    company: "Wizard Labs",
+    duration: "(Oct 2023 - Jun 2026)",
+    achievements: [
+      "Built and delivered AI-powered SaaS platforms, LLM applications, and intelligent automation systems, improving business workflows through scalable architectures, AI integrations, and reliable cloud deployments."
+    ]
   },
   {
     id: 2,
     title: "FullStack Developer",
-    company: "Fiverr (freelance)",
-    duration: "(Jun 2021 - Jan 2022)"
+    company: "Sitback Solutions",
+    duration: "(Jun 2020 - Sep 2023)",
+    achievements: [
+      "Built and maintained scalable full-stack applications and enterprise systems, integrating modern backend architectures, real-time solutions, cloud infrastructure, and automation to improve performance, security, and reliability."
+    ]
   },
   {
     id: 3,
-    title: "Self Employed",
-    company: "Code and build something in everyday.",
-    duration: "(Jan 2018 - Present)"
+    title: "Software Engineer Intern",
+    company: "SDLC Corp",
+    duration: "(May 2018 - Apr 2020)",
+    achievements: [
+      "Developed web applications and backend services while contributing to the full software development lifecycle, improving application functionality, performance, and reliability through collaboration and best practices."
+    ]
   }
 ]
