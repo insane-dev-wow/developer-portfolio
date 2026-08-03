@@ -1,13 +1,19 @@
 // @flow strict
+"use client"
 
+import { useState } from "react";
 import { experiences } from "@/utils/data/experience";
 import Image from "next/image";
 import { BsPersonWorkspace } from "react-icons/bs";
+import { FiChevronRight } from "react-icons/fi";
 import experience from '../../../assets/lottie/code.json';
 import AnimationLottie from "../../helper/animation-lottie";
 import GlowCard from "../../helper/glow-card";
+import ExperienceModal from "./experience-modal";
 
 function Experience() {
+  const [selectedExperience, setSelectedExperience] = useState(null);
+
   return (
     <div id="experience" className="relative z-50 border-t my-12 lg:my-24 border-[#25213b]">
       <Image
@@ -42,7 +48,10 @@ function Experience() {
               {
                 experiences.map(experience => (
                   <GlowCard key={experience.id} identifier={`experience-${experience.id}`}>
-                    <div className="p-3 relative">
+                    <div
+                      className="p-3 relative cursor-pointer"
+                      onClick={() => setSelectedExperience(experience)}
+                    >
                       <Image
                         src="/blur-23.svg"
                         alt="Hero"
@@ -59,20 +68,19 @@ function Experience() {
                         <div className="text-violet-500  transition-all duration-300 hover:scale-125">
                           <BsPersonWorkspace size={36} />
                         </div>
-                        <div>
+                        <div className="flex-1">
                           <p className="text-base sm:text-xl mb-2 font-medium uppercase">
                             {experience.title}
                           </p>
                           <p className="text-sm font-bold sm:text-base">
                             {experience.company}
                           </p>
-                          <p className="text-sm">
-                            {experience.achievements && experience.achievements.map((achievement, index) => (
-                              <span key={index} className="block">
-                                {achievement}
-                              </span>
-                            ))}
+                          <p className="text-sm mt-2 text-gray-300 line-clamp-2">
+                            {experience.summary}
                           </p>
+                          <span className="inline-flex items-center gap-1 mt-3 text-xs font-semibold uppercase tracking-wide text-[#16f2b3]">
+                            View Details <FiChevronRight />
+                          </span>
                         </div>
                       </div>
                     </div>
@@ -83,6 +91,13 @@ function Experience() {
           </div>
         </div>
       </div>
+
+      {selectedExperience && (
+        <ExperienceModal
+          experience={selectedExperience}
+          onClose={() => setSelectedExperience(null)}
+        />
+      )}
     </div>
   );
 };
