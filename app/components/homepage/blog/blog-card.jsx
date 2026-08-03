@@ -71,4 +71,4 @@ function ProjectCard({ blog, priority = false }) {
   );
 }
 
-export default BlogCard;
+export default ProjectCard;
