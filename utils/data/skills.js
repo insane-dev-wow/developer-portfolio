@@ -18,12 +18,9 @@ export const skillsData = [
   'Java',
   'Figma',
   'Firebase',
-  'Tailwind CSS',
-  'Redis',
-  'Kafka',
-  'MaterialUI',
-  'Nginx',
-  'TensorFlow'
+  'Tailwind',
+  'materialui',
+  'tensorflow'
 ]
 
 // Choose your skills from below. Make sure it's in the same format and spelled correctly.
