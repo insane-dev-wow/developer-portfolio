@@ -7,6 +7,6 @@ export const personalData = {
   phone: '+639812988426',
   address: 'Angeles City, Philippines',
   github: 'https://github.com/insane-dev-wow',
-  linkedIn: 'https://linkedin.com/in/rheden-david-71b7b2426',
+  linkedIn: 'https://www.linkedin.com/in/rheden-david-10a165429',
   resume: "https://drive.google.com/file/d/1uZDUgEoDbDTnUY0lqgjhhH-YiJenn-Kp/view?usp=sharing"
 }
